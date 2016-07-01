@@ -1,7 +1,7 @@
 # Overview 
 Train a system to identify the similarity of a text file against on a set of pre-determined classes. The output will be a table with the categories as a header and the corresponding similarity measure
 
-# System: EDISON-COmpetencies ClassificatiOn (E-COCO)
+# System: EDISON-COmpetencies ClassificatiOn (E-CO^2)
 Separated in three parts:
 
 ## Train
