@@ -1,7 +1,20 @@
+# Compile
+To compile run in E-COCO folder:
+
+`mvn install`
+
+To compile the train module go to the Traning folder and run: 
+
+`mvn clean assembly:single`
+
+The generated jar file should be in E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar
+
+
+
 # Term Extraction 
 To extract terms from a simple text file the command is:
 
-`-op x -i <input.txt> -o <terms.csv>`
+`java -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op x -i <input.txt> -o <terms.csv>`
 
 The input.txt is a simple text file that should contain keywords relevant to a subject. In practice it should contain sentences and keyword that represent a subject. The quality of the classification depends on this step. Therefore the text has to be **concrete and representative** and contain specific nouns. For example expressions like "analyze large data sets and investigate possible solutions" are **not concrete**.
 
@@ -16,4 +29,4 @@ To generate the .avro file from the extracted terms the command is:
 The terms.csv is the extracted terms from the term extraction step described above. 
 The terms.avro contains the terms with their definitions (glosses). 
 
-
+For more options look at the E-COCO/etc/configure.properties file 
