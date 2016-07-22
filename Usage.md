@@ -5,10 +5,9 @@ To compile run in E-COCO folder:
 
 To compile the train module go to the Traning folder and run: 
 
-`mvn clean assembly:single`
+`mvn clean compile assembly:single`
 
 The generated jar file should be in E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar
-
 
 
 # Term Extraction 
@@ -24,7 +23,11 @@ The terms.csv is the output file that contains the extracted terms. The terms ar
 
 To generate the .avro file from the extracted terms the command is:
 
-`-op w -i <terms.csv> -o  <terms.avro>`
+`java -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op w -i <terms.csv> -o  <terms.avro>`
+
+To set the number of terms to disambiguate and the line to start from run:
+
+`java -Dnum.of.terms=2 -Doffset.terms=10 -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op w -i <terms.csv> -o  <terms.avro>` 
 
 The terms.csv is the extracted terms from the term extraction step described above. 
 The terms.avro contains the terms with their definitions (glosses). 
