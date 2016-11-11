@@ -1,38 +1,32 @@
 # Compile
-To compile run in E-COCO folder:
+To compile run in E-CO-2 folder:
 
 `mvn install`
 
-To compile the train module go to the Traning folder and run: 
+To compile the train module go to the training folder and run: 
 
 `mvn clean compile assembly:single`
 
-The generated jar file should be in E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar
+The generated jar file should be in E-COCO/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 
 # Term Extraction 
-To extract terms from a simple text file the command is:
+To extract terms from a simple text file using a hadoop cluster:
 
-`java -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op x -i <input.txt> -o <terms.csv>`
+`hadoop jar E-CO-2/training/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar -op x -i <input_folder> -o <output_file.csv> -p E-CO-2/etc/configure.properties`
 
-The input.txt is a simple text file that should contain keywords relevant to a subject. In practice it should contain sentences and keyword that represent a subject. The quality of the classification depends on this step. Therefore the text has to be **concrete and representative** and contain specific nouns. For example expressions like "analyze large data sets and investigate possible solutions" are **not concrete**.
 
-The terms.csv is the output file that contains the extracted terms. The terms are not necessary all valid terms. The word sense disambiguation will resolve the valid terms.  
+The input_folder should contain text files relevant to the category we want to train for. Files can be expert definitions etc. such as wikipedia articles. The quality of the classification depends on this step. Therefore the text has to be **concrete and representative** and contain specific nouns. For example expressions like "analyze large data sets and investigate possible solutions" are **not concrete**.
 
-# Word Sense Disambiguation 
+Theoutput_file.csv is the output file that contains the extracted terms.
 
-To generate the .avro file from the extracted terms the command is:
-
-`java -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op w -i <terms.csv> -o  <terms.avro>`
-
-To set the number of terms to disambiguate and the line to start from run:
-
-`java -Dnum.of.terms=2 -Doffset.terms=10 -jar E-COCO/Traning/target/Traning-1.0-SNAPSHOT-jar-with-dependencies.jar -op w -i <terms.csv> -o  <terms.avro>` 
-
-The terms.csv is the extracted terms from the term extraction step described above. 
-The terms.avro contains the terms with their definitions (glosses). 
+For example, in order to create the category vector for the competence DSDA01 you can run: 
+ 
+`hadoop jar E-CO-2/training/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar -op x -i E-CO-2/Competences/data_analytics/data_analytics-DSDA01_predictive_analytics/ -o DSDA01.csv -p E-CO-2/etc/configure.properties` 
 
 For more options look at the E-COCO/etc/configure.properties file 
+
+
 
 # Trouble shooting
 ## Compile errors 
