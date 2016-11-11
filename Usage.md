@@ -27,6 +27,10 @@ For example, in order to create the category vector for the competence DSDA01 yo
 For more options look at the E-COCO/etc/configure.properties file 
 
 
+# Classification
+Assuming we have defined as many categories as we need we can now classify a text document based on these categories.
+
+
 
 # Trouble shooting
 ## Compile errors 
