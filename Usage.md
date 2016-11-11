@@ -10,6 +10,12 @@ To compile the train module go to the training folder and run:
 The generated jar file should be in E-COCO/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 
+To compile the classification module go to the classification folder and run: 
+
+` mvn clean compile assembly:single`
+
+The generated jar file should be in E-CO-2/classification/target/classification-1.0-SNAPSHOT-jar-with-dependencies.jar
+
 # Term Extraction 
 To extract terms from a simple text file using a hadoop cluster:
 
@@ -18,7 +24,7 @@ To extract terms from a simple text file using a hadoop cluster:
 
 The input_folder should contain text files relevant to the category we want to train for. Files can be expert definitions etc. such as wikipedia articles. The quality of the classification depends on this step. Therefore the text has to be **concrete and representative** and contain specific nouns. For example expressions like "analyze large data sets and investigate possible solutions" are **not concrete**.
 
-Theoutput_file.csv is the output file that contains the extracted terms.
+The output_file.csv is the output file that contains the extracted terms.
 
 For example, in order to create the category vector for the competence DSDA01 you can run: 
  
@@ -28,7 +34,10 @@ For more options look at the E-COCO/etc/configure.properties file
 
 
 # Classification
-Assuming we have defined as many categories as we need we can now classify a text document based on these categories.
+Assuming we have defined as many categories as we need we can now classify a text document based on these categories. To classify simple text files using a hadoop cluster execute:
+
+hadoop jar E-CO-2/classification/target/classification-1.0-SNAPSHOT-jar-with-dependencies.jar -op c -i <textdocs_folder> -o <output_file.csv> -c <categories_folder> -p E-CO-2/etc/classification.properties 
+
 
 
 
