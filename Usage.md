@@ -44,19 +44,3 @@ The textdocs_folder is a folder that should contain text files that we want to c
 For example: 
 
 `hadoop jar E-CO-2/classification/target/classification-1.0-SNAPSHOT-jar-with-dependencies.jar -op c -i textdocs -o output -c E-CO-2/Competences/ -p E-CO-2/etc/classification.properties`
-
-
-
-# Trouble shooting
-## Compile errors 
-Command: 
-
-`mvn install`
-
-Error: 
-
-`java.io.IOException: Function not implemented 	at sun.nio.ch.FileDispatcherImpl.lock0(Native Method) 	at sun.nio.ch.FileDispatcherImpl.lock(FileDispatcherImpl.java:90) 	at sun.nio.ch.FileChannelImpl.lock(FileChannelImpl.java:1073) 	at org.eclipse.aether.internal.impl.TrackingFileManager.lock(TrackingFileManager.java:203)`
-
-Cause: The .m2/repository folder is on a Lustre file system so Java doesn't support locks
-
-Solution: Change the local repository in the file apache-maven-${version}/conf/settings.xml e.g. /tmp/.m2/repository
