@@ -1,5 +1,5 @@
 # Overview 
-Train a system to identify the similarity of a text file against on a set of pre-determined classes. The output will be a table with the categories as a header and the corresponding similarity measure
+The EDISON COmpetencies ClassificatiOn (E-CO-2) system is a distributed automated tool designed to support gap analysis. It can identify the similarity of a document against a set of predefined categories. It can therefore be used to perform a gap analysis based on the EDISON DS-taxonomy to identify mismatches between education and industry. Moreover, students, practitioners educators and other stake holders can use these tools to identify the gaps in their skills and competences.
 
 # System: EDISON-COmpetencies ClassificatiOn (E-CO^2)
 Performs the following actions:
