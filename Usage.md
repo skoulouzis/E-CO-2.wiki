@@ -1,23 +1,8 @@
-# Compile
-To compile run in E-CO-2 folder:
+# Download and 
 
-`mvn install`
-
-To compile the train module go to the training folder and run: 
-
-`mvn clean compile assembly:single`
-
-The generated jar file should be in E-COCO/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar
-
-
-To compile the classification module go to the classification folder and run: 
-
-` mvn clean compile assembly:single`
-
-The generated jar file should be in E-CO-2/classification/target/classification-1.0-SNAPSHOT-jar-with-dependencies.jar
 
 # Term Extraction 
-To extract terms from a simple text file using a hadoop cluster:
+To extract terms from a simple text file using a Hadoop cluster:
 
 `hadoop jar E-CO-2/training/target/training-1.0-SNAPSHOT-jar-with-dependencies.jar -op x -i <input_folder> -o <output_file.csv> -p E-CO-2/etc/configure.properties`
 
@@ -44,3 +29,17 @@ The textdocs_folder is a folder that should contain text files that we want to c
 For example: 
 
 `hadoop jar E-CO-2/classification/target/classification-1.0-SNAPSHOT-jar-with-dependencies.jar -op c -i textdocs -o output -c E-CO-2/Competences/ -p E-CO-2/etc/classification.properties`
+
+
+# Run Service
+To run the E-CO-2 rest service you can run:
+```
+java -jar  rest-1.0-SNAPSHOT-jar-with-dependencies.jar E-CO-2/etc/configure.properties
+```
+
+To set the service runing after loging out you may use :
+```
+screen -dmSL e-co2 java -jar  E-CO-2/rest/target/rest-1.0-SNAPSHOT-jar-with-dependencies.jar E-CO-2/etc/configure.properties
+```
+
+
