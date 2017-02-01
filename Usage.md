@@ -1,6 +1,3 @@
-# Download and 
-
-
 # Term Extraction 
 To extract terms from a simple text file using a Hadoop cluster:
 
