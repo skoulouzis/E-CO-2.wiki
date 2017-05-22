@@ -39,4 +39,16 @@ To set the service runing after loging out you may use :
 screen -dmSL e-co2 java -jar  E-CO-2/rest/target/rest-1.0-SNAPSHOT-jar-with-dependencies.jar E-CO-2/etc/configure.properties
 ```
 
+## Classify Job Ad
+
+```
+curl -H "Content-Type: application/json" -X POST -d '{"title":"title","id":"job_102437518.txt","contents":"    Data Scientist Data Science  Analytics Hadoop  Java  AWS    Dublin London    A whole new digital world The world is a rapidly changing place in    which technology now has its place in our day to day lives  If you want    to be a part in shaping this digital future we want to hear from you  A    passion for a things digital is key  you will have you finger on the    pulse of the digital space and a true passion for technology  This role    will see you work on dynamic and innovative projects that will be in    the hearts and minds of the general public  You’ll never have to explain what you do again"}' http://localhost:9999/e-co2/classification/job
+```
+
+Because the classification may take some minutes you'll get back an ID which you can use to retrieve the result. Is the result is not ready you'll get back 202 (accepted). If it's ready you'll get back the answer. 
+After the results is calculated: 
+```
+curl http://localhost:9999/e-co2/classification/$ID
+```
+
 
